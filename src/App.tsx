@@ -85,16 +85,16 @@ SetSelectedTodos(new Set())
 
 
    return(
-   <div className="flex justify-center  ">
-    <div className="w-2/3 flex flex-col gap-4 my-15 bg-base-300 p-5 rounded-2xl">
-    <div className="flex gap-4">
+   <div className="flex justify-center px-4">
+  <div className="w-full max-w-4xl flex flex-col gap-4 my-10 bg-base-300 p-4 sm:p-5 md:p-6 rounded-2xl">
+<div className="flex flex-col sm:flex-row gap-4">
 <input type="text" className="input w-full" 
     value={input}    placeholder="ajouter une tache..."
     onChange={(e)=>SetInput(e.target.value)}
     />
 
 
-<select  className=" select w-full bg-base-300"  value={priority}
+<select className="select w-full sm:w-48 bg-base-300"  value={priority}
     onChange={(e)=>SetPriority(e.target.value as Priority)}
 >
   <option value="Urgent"> Urgent</option>
@@ -102,12 +102,12 @@ SetSelectedTodos(new Set())
   <option value="Base"> Basse</option>
   
 </select>
-<button className="btn btn-primary " onClick={addTodo}>ajouter</button>
+<button className="btn btn-primary w-full sm:w-auto" onClick={addTodo}>ajouter</button>
     </div>
 
 <div className="space-y-2 flex-1 h-fit">
-  <div className=" flex items-center justify-between">
-    <div className="flex flex-wrap gap-4">
+  <div className="flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between">
+<div className="flex flex-wrap gap-2">
     <button 
     className={`btn btn-soft text-white  ${filter=== "Tous" ? "btn-primary":""}`}
     onClick={()=>SetFilter("Tous")}
@@ -139,7 +139,7 @@ SetSelectedTodos(new Set())
 
   <button 
   onClick={finishSelected}  
-  className="btn btn-primary"
+ className="btn btn-primary w-full lg:w-auto"
   disabled={selectdTodos.size==0}>
       finir la selection ({selectdTodos.size})
 
@@ -159,11 +159,11 @@ SetSelectedTodos(new Set())
        </li>
       ))}
     </ul>
-  ):(<div className="flex justify-center items-center flex-col p-5">
+  ):(<div className="flex justify-center items-center flex-col p-6 text-center">
     <div>
-      <Construction strokeWidth={1}  className="w-40 h-40 text-primary" />
+      <Construction strokeWidth={1}  className="w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 text-primary" />
     </div>
-    <p className="text-sm">aucune tache pour ce filtre</p>
+    <p  className="text-sm sm:text-base">aucune tache pour ce filtre</p>
 
 
   </div>)
